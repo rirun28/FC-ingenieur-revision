@@ -1,4 +1,4 @@
-const CACHE_NAME = 'icam-revision-v15';
+const CACHE_NAME = 'icam-revision-v16';
 
 // Ressources de base à mettre en cache dès l'installation
 const CORE = [

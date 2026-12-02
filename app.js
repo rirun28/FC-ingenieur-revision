@@ -4212,6 +4212,334 @@ const CONTENT_DB = {
         explication: 'Les deux points doivent appartenir à une même ligne de courant.'
       }
     ]
+  },
+
+  'fluides-pertes': {
+    id: 'fluides-pertes',
+    matiere: 'Mécanique des fluides',
+    chapitre: 'Pertes de charge',
+    description: 'Bernoulli généralisé, pertes linéaires et singulières, coefficient de frottement et Moody',
+    resume: {
+      sections: [
+        {
+          titre: 'Bernoulli généralisé (fluide réel)',
+          formule: 'P_1 + \\tfrac{1}{2}\\rho v_1^2 + \\rho g z_1 = P_2 + \\tfrac{1}{2}\\rho v_2^2 + \\rho g z_2 + \\Delta P',
+          contenu: 'Pour un fluide RÉEL, Bernoulli n\'est plus conservé : il faut ajouter la perte de charge \\(\\Delta P\\) (ou \\(\\Delta H\\) en hauteur) côté aval.\n\nEn hauteur de fluide :\n\\[ \\frac{P_1}{\\rho g} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\rho g} + \\frac{v_2^2}{2g} + z_2 + \\Delta H \\]\n\nSavoir calculer \\(\\Delta H\\) est essentiel pour dimensionner les conduites, pompes et ventilateurs.'
+        },
+        {
+          titre: 'Pertes totales = linéaires + singulières',
+          formule: '\\Delta H = \\Delta h_L + \\Delta h_S',
+          contenu: 'La perte de charge totale est la somme de :\n• pertes régulières (linéaires) \\(\\Delta h_L\\) : dues aux frottements visqueux le long des conduites.\n• pertes singulières \\(\\Delta h_S\\) : dues aux accidents géométriques (coudes, vannes, raccords, changements de section, entrées/sorties).'
+        },
+        {
+          titre: 'Pertes de charge linéaires',
+          formule: '\\Delta P_L = f\\,\\frac{L}{D}\\,\\frac{\\rho v^2}{2} \\qquad \\Delta H_L = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}',
+          contenu: 'Elles dépendent de la longueur \\(L\\), du diamètre \\(D\\), de la vitesse \\(v\\), du type d\'écoulement (Reynolds) et de la rugosité \\(\\varepsilon\\).\n\n\\(f\\) est le coefficient de frottement (perte de charge) de la conduite.\n\nPlus la conduite est longue et étroite, plus les pertes sont importantes.'
+        },
+        {
+          titre: 'Coefficient de frottement f',
+          formule: '\\text{laminaire} : f = \\frac{64}{Re}',
+          contenu: 'Le calcul de \\(f\\) dépend du régime :\n\n• Laminaire (\\(Re < 2000\\)) : \\(f = \\dfrac{64}{Re}\\)\n• Turbulent lisse : formule de Blasius \\(f = \\dfrac{0{,}316}{Re^{0{,}25}}\\)\n• Turbulent rugueux : formule de Colebrook (implicite) :\n\\[ \\frac{1}{\\sqrt{f}} = -2\\log_{10}\\!\\left(\\frac{\\varepsilon/D}{3{,}7} + \\frac{2{,}51}{Re\\sqrt{f}}\\right) \\]\n\nColebrook étant difficile à résoudre, on lit \\(f\\) sur le diagramme de Moody.'
+        },
+        {
+          titre: 'Diagramme de Moody',
+          contenu: 'Le diagramme de Moody donne graphiquement le coefficient \\(f\\) en fonction :\n• du nombre de Reynolds \\(Re\\) (axe horizontal),\n• de la rugosité relative \\(\\varepsilon/D\\) (famille de courbes).\n\nMéthode : calculer \\(Re\\) et \\(\\varepsilon/D\\), repérer l\'intersection, lire \\(f\\). C\'est l\'outil pratique pour les écoulements turbulents.'
+        },
+        {
+          titre: 'Pertes de charge singulières',
+          formule: '\\Delta P_S = K\\,\\frac{\\rho v^2}{2} \\qquad \\Delta H_S = K\\,\\frac{v^2}{2g}',
+          contenu: 'Dues aux accidents géométriques (coudes, vannes, tés, élargissements, contractions…).\n\n\\(K\\) = coefficient de perte de charge singulière :\n• ne dépend PAS de \\(Re\\),\n• est différent pour chaque composant,\n• est fourni par le constructeur (ou des abaques).\n\nPour plusieurs accidents, les \\(K\\) s\'additionnent.'
+        }
+      ]
+    },
+    methodes: [
+      {
+        titre: 'Appliquer Bernoulli avec pertes de charge',
+        contenu: 'Entre deux points d\'un fluide réel :\n\\[ \\frac{P_1}{\\rho g} + \\frac{v_1^2}{2g} + z_1 = \\frac{P_2}{\\rho g} + \\frac{v_2^2}{2g} + z_2 + \\Delta H \\]\n\n1. Calculer les pertes linéaires \\(\\Delta h_L\\) et singulières \\(\\Delta h_S\\).\n2. Les sommer : \\(\\Delta H = \\Delta h_L + \\Delta h_S\\).\n3. Reporter dans l\'équation côté aval.\n\nSi une pompe fournit de l\'énergie, l\'ajouter côté amont.'
+      },
+      {
+        titre: 'Calculer une perte de charge linéaire',
+        contenu: 'On applique \\(\\Delta H_L = f\\,\\dfrac{L}{D}\\,\\dfrac{v^2}{2g}\\).\n\nÉtapes :\n1. Calculer \\(Re = \\dfrac{\\rho v D}{\\mu} = \\dfrac{v D}{\\nu}\\).\n2. Déterminer \\(f\\) : \\(64/Re\\) si laminaire, sinon Moody (avec \\(\\varepsilon/D\\)).\n3. Appliquer la formule.\n\nExemple : \\(Re = 63\\,700\\), \\(\\varepsilon/D = 0{,}000075\\) → Moody donne \\(f \\approx 0{,}02\\).'
+      },
+      {
+        titre: 'Calculer les pertes singulières',
+        contenu: 'Pour chaque accident (coude, vanne…), on utilise \\(\\Delta H_S = K\\,\\dfrac{v^2}{2g}\\).\n\nPour un circuit avec plusieurs accidents, on somme les coefficients :\n\\[ \\Delta H_S = \\left(\\sum K_i\\right)\\frac{v^2}{2g} \\]\n\nLes \\(K_i\\) se lisent dans les tables du constructeur (ils ne dépendent pas de Re).'
+      },
+      {
+        titre: '⚠️ Pièges sur les pertes de charge',
+        contenu: '• Pertes linéaires : dépendent de \\(Re\\) via \\(f\\). Pertes singulières : \\(K\\) ne dépend PAS de \\(Re\\).\n• Laminaire : \\(f = 64/Re\\) ; turbulent : Blasius ou Moody.\n• Ne pas oublier d\'additionner linéaires ET singulières.\n• La perte de charge se place TOUJOURS côté aval (point 2) dans Bernoulli.\n• Pour un fluide parfait, \\(\\Delta H = 0\\) (Bernoulli classique).'
+      }
+    ],
+    quiz: [
+      {
+        id: 'fpc-q1',
+        question: 'Pour un fluide réel, Bernoulli devient :',
+        options: [
+          'Bernoulli + perte de charge ΔH',
+          'Bernoulli inchangé',
+          'Bernoulli sans le terme de pression',
+          'La loi de Pascal'
+        ],
+        reponse: 0,
+        explication: 'On ajoute \\(\\Delta H\\) (énergie dissipée par frottement) côté aval.'
+      },
+      {
+        id: 'fpc-q2',
+        question: 'La perte de charge totale est la somme des pertes :',
+        options: [
+          'Linéaires et singulières',
+          'Statiques et dynamiques',
+          'Positives et négatives',
+          'Internes et externes'
+        ],
+        reponse: 0,
+        explication: '\\(\\Delta H = \\Delta h_L\\) (le long des conduites) \\(+ \\Delta h_S\\) (accidents géométriques).'
+      },
+      {
+        id: 'fpc-q3',
+        question: 'Les pertes de charge linéaires valent :',
+        options: [
+          '\\(f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}\\)',
+          '\\(K\\,\\frac{v^2}{2g}\\)',
+          '\\(\\rho g h\\)',
+          '\\(\\frac{64}{Re}\\)'
+        ],
+        reponse: 0,
+        explication: '\\(\\Delta H_L = f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}\\), avec f le coefficient de frottement.'
+      },
+      {
+        id: 'fpc-q4',
+        question: 'En régime laminaire, le coefficient de frottement vaut :',
+        options: ['\\(f = 64/Re\\)', '\\(f = 0{,}316/Re^{0{,}25}\\)', '\\(f = Re/64\\)', '\\(f = 1\\)'],
+        reponse: 0,
+        explication: 'En laminaire, \\(f = 64/Re\\) (dépend uniquement de Reynolds).'
+      },
+      {
+        id: 'fpc-q5',
+        question: 'La formule de Blasius s\'utilise pour un écoulement :',
+        options: [
+          'Turbulent en conduite lisse',
+          'Laminaire',
+          'Au repos',
+          'Compressible'
+        ],
+        reponse: 0,
+        explication: 'Blasius \\(f = 0{,}316/Re^{0{,}25}\\) : turbulent, conduite lisse.'
+      },
+      {
+        id: 'fpc-q6',
+        question: 'Le diagramme de Moody donne f en fonction de :',
+        options: [
+          'Re et la rugosité relative ε/D',
+          'La longueur et le diamètre',
+          'La pression et la température',
+          'K et la vitesse'
+        ],
+        reponse: 0,
+        explication: 'Moody : \\(f = f(Re, \\varepsilon/D)\\), pratique pour le turbulent.'
+      },
+      {
+        id: 'fpc-q7',
+        question: 'Les pertes de charge singulières valent :',
+        options: [
+          '\\(K\\,\\frac{v^2}{2g}\\)',
+          '\\(f\\,\\frac{L}{D}\\,\\frac{v^2}{2g}\\)',
+          '\\(\\frac{64}{Re}\\)',
+          '\\(\\rho g z\\)'
+        ],
+        reponse: 0,
+        explication: '\\(\\Delta H_S = K\\,\\frac{v^2}{2g}\\), K propre à chaque accident géométrique.'
+      },
+      {
+        id: 'fpc-q8',
+        question: 'Le coefficient K des pertes singulières :',
+        options: [
+          'Ne dépend pas de Re',
+          'Vaut toujours 64/Re',
+          'Dépend de la longueur',
+          'Est nul en turbulent'
+        ],
+        reponse: 0,
+        explication: 'K dépend du composant (coude, vanne…), pas du nombre de Reynolds.'
+      },
+      {
+        id: 'fpc-q9',
+        question: 'Les pertes singulières sont dues :',
+        options: [
+          'Aux coudes, vannes, changements de section',
+          'À la longueur de la conduite',
+          'À la rugosité uniquement',
+          'À la gravité'
+        ],
+        reponse: 0,
+        explication: 'Accidents géométriques qui interrompent le régime établi.'
+      },
+      {
+        id: 'fpc-q10',
+        question: 'Pour un fluide parfait, la perte de charge ΔH vaut :',
+        options: ['0', 'Maximale', '\\(f L/D\\)', '\\(\\rho g h\\)'],
+        reponse: 0,
+        explication: 'Sans viscosité, pas de dissipation : \\(\\Delta H = 0\\) (Bernoulli classique).'
+      }
+    ]
+  },
+
+  'physique-numerique': {
+    id: 'physique-numerique',
+    matiere: 'Physique',
+    chapitre: 'Électronique numérique',
+    description: 'Systèmes de numération, algèbre de Boole, portes logiques et circuits combinatoires',
+    resume: {
+      sections: [
+        {
+          titre: 'Analogique vs numérique',
+          contenu: 'Signal analogique : une grandeur continue, directement proportionnelle à la grandeur mesurée (ex : sillon d\'un vinyle).\n\nSignal numérique : la grandeur est échantillonnée puis codée dans un système de numération. Le pas d\'échantillonnage doit être adapté au signal.\n\nLe numérique est robuste au bruit et facile à traiter, stocker, transmettre.'
+        },
+        {
+          titre: 'Système binaire & conversions',
+          formule: 'D = \\sum_{i=0}^{n-1} a_i \\cdot 2^i',
+          contenu: 'En base 2, une variable ne prend que deux valeurs : 0/1, Faux/Vrai, bas/haut.\n\n• Binaire → décimal : on pondère chaque bit par son poids \\(2^i\\).\n  Ex : \\(1011001_2 = 64+16+8+1 = 89\\).\n• Décimal → binaire : divisions successives par 2, on lit les restes de bas en haut.\n  Ex : \\(89 = 1011001_2\\).\n\nAutres bases utiles : octal (8), hexadécimal (16).'
+        },
+        {
+          titre: 'Niveaux logiques & normes',
+          contenu: 'Un bit « 0 » ou « 1 » correspond à une plage de tension (état bas / état haut). Un couple de plages = une norme.\n\n• TTL (Transistor-Transistor Logic) : historiquement plus rapide.\n• CMOS : consomme moins, plus facile à réaliser.\n\nLe choix dépend des composants et des contraintes (vitesse, consommation).'
+        },
+        {
+          titre: 'Algèbre de Boole',
+          formule: '\\overline{A},\\quad A\\cdot B\\ (\\text{ET}),\\quad A + B\\ (\\text{OU})',
+          contenu: 'Algèbre sur l\'ensemble \\(\\{0, 1\\}\\) avec 3 opérateurs :\n• NON (inversion) : \\(\\overline{A}\\)\n• ET (multiplication) : \\(A\\cdot B\\) (vaut 1 seulement si A ET B = 1)\n• OU (addition) : \\(A + B\\) (vaut 1 si A OU B = 1)\n\nUne fonction logique ne prend que les valeurs 0 ou 1.'
+        },
+        {
+          titre: 'Table de vérité',
+          formule: '2^n \\text{ combinaisons pour } n \\text{ entrées}',
+          contenu: 'La table de vérité donne la valeur de la fonction pour TOUTES les combinaisons des entrées (\\(2^n\\) lignes pour \\(n\\) entrées).\n\nExemple (fonction ET) :\n\\[ \\begin{array}{cc|c} A & B & A\\cdot B \\\\ \\hline 0 & 0 & 0 \\\\ 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 1 & 1 & 1 \\end{array} \\]\n\nOn passe de la table à la fonction en sommant les produits des lignes où \\(F = 1\\).'
+        },
+        {
+          titre: 'Théorèmes de Boole',
+          formule: '\\overline{A + B} = \\overline{A}\\cdot\\overline{B} \\qquad \\overline{A\\cdot B} = \\overline{A} + \\overline{B}',
+          contenu: 'Règles fondamentales :\n• Commutativité, associativité, distributivité : \\(A(B+C) = AB + AC\\)\n• Idempotence : \\(A\\cdot A = A\\), \\(A + A = A\\)\n• Relations : \\(A\\cdot 1 = A\\), \\(A + 1 = 1\\), \\(A\\cdot\\overline{A} = 0\\), \\(A + \\overline{A} = 1\\)\n• Théorème de De Morgan (ci-dessus) : l\'inverse d\'une somme = produit des inverses.\n\nPriorité : NON, puis ET, puis OU.'
+        },
+        {
+          titre: 'Portes logiques',
+          contenu: 'Chaque opérateur a une porte (symbole) :\n• ET (AND), OU (OR), NON (NOT/inverseur)\n• OU exclusif (XOR) : \\(A \\oplus B = \\overline{A}B + A\\overline{B}\\) — vaut 1 si les entrées diffèrent (utile pour la parité)\n• NON-OU (NOR) = complément de OU\n• NON-ET (NAND) = complément de ET\n\nNAND et NOR sont des opérateurs COMPLETS : ils permettent de réaliser n\'importe quelle fonction logique à eux seuls.'
+        },
+        {
+          titre: 'Circuits combinatoires',
+          formule: 'S = f(e_1, e_2, \\ldots, e_n)',
+          contenu: 'Un circuit combinatoire : la sortie ne dépend QUE des entrées à l\'instant \\(t\\) (pas de mémoire du passé).\n\nConception :\n1. Définir entrées et sorties.\n2. Établir la table de vérité.\n3. Simplifier l\'expression (algèbre de Boole ou diagramme de Karnaugh).\n4. Dessiner le circuit avec les portes.\n\nLe diagramme de Karnaugh est une méthode graphique systématique de simplification (pratique jusqu\'à 4 variables).'
+        }
+      ]
+    },
+    methodes: [
+      {
+        titre: 'Convertir décimal ↔ binaire',
+        contenu: 'Décimal → binaire : divisions successives par 2, lire les restes de bas en haut.\n\nExemple : 89\n\\[ 89/2=44\\,r1,\\ 44/2=22\\,r0,\\ 22/2=11\\,r0, \\]\n\\[ 11/2=5\\,r1,\\ 5/2=2\\,r1,\\ 2/2=1\\,r0,\\ 1/2=0\\,r1 \\]\n→ \\(1011001_2\\).\n\nBinaire → décimal : \\(1011001 = 64+16+8+1 = 89\\).'
+      },
+      {
+        titre: 'Passer de la table de vérité à la fonction',
+        contenu: 'On écrit la somme des produits correspondant aux lignes où \\(F = 1\\).\n\nPour chaque ligne à 1, on écrit le produit des variables (barrées si 0, directes si 1), puis on additionne.\n\nExemple : si \\(F(A,B,C)=1\\) pour \\((0,0,0)\\) et \\((1,0,0)\\) :\n\\[ F = \\overline{A}\\,\\overline{B}\\,\\overline{C} + A\\,\\overline{B}\\,\\overline{C} \\]'
+      },
+      {
+        titre: 'Simplifier avec De Morgan',
+        contenu: 'Les théorèmes de De Morgan transforment les inversions :\n\\[ \\overline{A + B} = \\overline{A}\\cdot\\overline{B}, \\qquad \\overline{A\\cdot B} = \\overline{A} + \\overline{B} \\]\n\nUtile pour :\n• n\'utiliser qu\'un seul type de porte (NAND ou NOR),\n• simplifier une expression avant de dessiner le circuit.\n\nComplété par le diagramme de Karnaugh pour la simplification maximale.'
+      },
+      {
+        titre: '⚠️ Pièges en électronique numérique',
+        contenu: '• Priorité des opérateurs : NON, puis ET, puis OU (comme × avant +).\n• De Morgan : l\'inverse d\'une somme est le PRODUIT des inverses (pas la somme).\n• \\(A + 1 = 1\\) mais \\(A\\cdot 1 = A\\) (ne pas confondre ET et OU).\n• Un circuit combinatoire n\'a pas de mémoire (sortie = f(entrées) seules).\n• NAND et NOR suffisent à tout réaliser (opérateurs complets).'
+      }
+    ],
+    quiz: [
+      {
+        id: 'num-q1',
+        question: 'Le système binaire utilise la base :',
+        options: ['2', '10', '16', '8'],
+        reponse: 0,
+        explication: 'Binaire = base 2 (chiffres 0 et 1).'
+      },
+      {
+        id: 'num-q2',
+        question: 'Que vaut \\(1011_2\\) en décimal ?',
+        options: ['11', '13', '9', '15'],
+        reponse: 0,
+        explication: '\\(8 + 0 + 2 + 1 = 11\\).'
+      },
+      {
+        id: 'num-q3',
+        question: 'Une table de vérité pour n entrées comporte :',
+        options: ['\\(2^n\\) lignes', '\\(n^2\\) lignes', '\\(2n\\) lignes', '\\(n\\) lignes'],
+        reponse: 0,
+        explication: 'Toutes les combinaisons des n entrées binaires : \\(2^n\\).'
+      },
+      {
+        id: 'num-q4',
+        question: 'La fonction ET (\\(A\\cdot B\\)) vaut 1 :',
+        options: [
+          'Seulement si A = 1 ET B = 1',
+          'Si A = 1 OU B = 1',
+          'Toujours',
+          'Si A ≠ B'
+        ],
+        reponse: 0,
+        explication: 'ET = 1 uniquement quand les deux entrées valent 1.'
+      },
+      {
+        id: 'num-q5',
+        question: 'Le théorème de De Morgan donne \\(\\overline{A + B} =\\) :',
+        options: [
+          '\\(\\overline{A}\\cdot\\overline{B}\\)',
+          '\\(\\overline{A} + \\overline{B}\\)',
+          '\\(A\\cdot B\\)',
+          '\\(\\overline{A\\cdot B}\\)'
+        ],
+        reponse: 0,
+        explication: 'L\'inverse d\'une somme = produit des inverses.'
+      },
+      {
+        id: 'num-q6',
+        question: 'Que vaut \\(A + 1\\) en algèbre de Boole ?',
+        options: ['1', 'A', '0', '\\(\\overline{A}\\)'],
+        reponse: 0,
+        explication: '\\(A + 1 = 1\\) (le OU avec 1 donne toujours 1). Attention : \\(A\\cdot 1 = A\\).'
+      },
+      {
+        id: 'num-q7',
+        question: 'La fonction XOR (OU exclusif) vaut 1 quand :',
+        options: [
+          'Les entrées sont différentes',
+          'Les entrées sont égales',
+          'Les deux valent 1',
+          'Les deux valent 0'
+        ],
+        reponse: 0,
+        explication: '\\(A \\oplus B = 1\\) si \\(A \\neq B\\) (utile pour la parité).'
+      },
+      {
+        id: 'num-q8',
+        question: 'Quels opérateurs sont « complets » (suffisent à tout réaliser) ?',
+        options: ['NAND et NOR', 'ET et OU', 'NON seul', 'XOR seul'],
+        reponse: 0,
+        explication: 'NAND ou NOR permettent à eux seuls de réaliser n\'importe quelle fonction logique.'
+      },
+      {
+        id: 'num-q9',
+        question: 'Un circuit combinatoire est un circuit dont la sortie :',
+        options: [
+          'Ne dépend que des entrées à l\'instant t',
+          'Dépend des états passés',
+          'A une mémoire',
+          'Oscille dans le temps'
+        ],
+        reponse: 0,
+        explication: 'Combinatoire : \\(S = f(\\text{entrées})\\), sans mémoire (vs séquentiel).'
+      },
+      {
+        id: 'num-q10',
+        question: 'L\'ordre de priorité des opérateurs logiques est :',
+        options: ['NON, puis ET, puis OU', 'OU, puis ET, puis NON', 'ET, puis OU, puis NON', 'Tous au même niveau'],
+        reponse: 0,
+        explication: 'Comme en arithmétique : inversion, puis multiplication (ET), puis addition (OU).'
+      }
+    ]
   }
 };
 
@@ -4233,7 +4561,8 @@ const MATIERES = [
     nom: 'Physique',
     chapitres: [
       { id: 'physique-electronique', nom: 'Électronique Analogique — Bases' },
-      { id: 'physique-triphase', nom: 'Systèmes triphasés' }
+      { id: 'physique-triphase', nom: 'Systèmes triphasés' },
+      { id: 'physique-numerique', nom: 'Électronique numérique' }
     ]
   },
   {
@@ -4312,7 +4641,8 @@ const MATIERES = [
     nom: 'Mécanique des fluides',
     chapitres: [
       { id: 'fluides-statique', nom: 'Statique des fluides' },
-      { id: 'fluides-bernoulli', nom: 'Dynamique des fluides — Bernoulli' }
+      { id: 'fluides-bernoulli', nom: 'Dynamique des fluides — Bernoulli' },
+      { id: 'fluides-pertes', nom: 'Pertes de charge' }
     ]
   }
 ];
